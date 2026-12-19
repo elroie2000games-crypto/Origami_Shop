@@ -1007,8 +1007,8 @@ footer {
   {id:"large-glasses",name:"משקפיים גדולות",price:150,type:"glassesLarge",category:"regular",stock:null},
   {id:"ninja-star",name:"כוכב נינג'ה",price:100,type:"ninjaStar",category:"regular",stock:null},
   {id:"tape-ball-large",name:"כדור סלוטייפ גדול",price:3000,type:"tapeBall",category:"special",stock:1},
-  {id:"surprise-bag-regular",name:"שקית הפתעה גדולה עם 3 אוריגמים בהפתעה",price:500,type:"surpriseBag",category:"regular",stock:null},
-  {id:"surprise-bag-special",name:"שקית הפתעה קטנה עם 2 אוריגמים בהפתעה",price:400,type:"surpriseBag",category:"regular",stock:null},
+  {id:"surprise-bag-re",name:"שקית הפתעה גדולה עם 3 אוריגמים בהפתעה",price:500,type:"surpriseBag",category:"special",stock:null},
+  {id:"surprise-bag-special",name:"שקית הפתעה קטנה עם 2 אוריגמים בהפתעה",price:400,type:"surpriseBag",category:"special",stock:null},
 ]/*PRODUCTS_DATA_END*/;
 
 function loadProducts() {
@@ -1311,25 +1311,6 @@ function renderProducts() {
     specialProducts.map(renderProductCard).join("");
 }
 
-function getCartProduct(cartKey) {
-  const parts = String(cartKey).split("::");
-  const baseId = parts[0];
-  const product = products.find(p => p.id === baseId);
-  if (!product) return null;
-
-  if (parts.length >= 3) {
-    const color1 = decodeURIComponent(parts[1]);
-    const color2 = decodeURIComponent(parts[2]);
-    return {
-      ...product,
-      baseId,
-      displayName: `${product.name} (צבע ראשון: ${color1}, צבע שני: ${color2})`
-    };
-  }
-
-  return {...product, baseId, displayName:product.name};
-}
-
 function getCartQuantityForProduct(productId) {
   return Object.entries(cart).reduce((sum, [key, quantity]) => {
     return sum + (key.split("::")[0] === productId ? quantity : 0);
@@ -1340,32 +1321,13 @@ function addToCart(id) {
   const product = products.find(p => p.id === id);
   if (!product) return;
 
-  let cartKey = id;
-
-  // בכל הוספה של שקית הפתעה מבקשים מחדש שני צבעים.
-  if (id.startsWith("surprise-bag-")) {
-    const color1 = prompt("בחרו את הצבע הראשון לשקית ההפתעה:");
-    if (color1 === null || !color1.trim()) {
-      showToast("צריך לבחור צבע ראשון.");
-      return;
-    }
-
-    const color2 = prompt("בחרו את הצבע השני לשקית ההפתעה:");
-    if (color2 === null || !color2.trim()) {
-      showToast("צריך לבחור צבע שני.");
-      return;
-    }
-
-    cartKey = `${id}::${encodeURIComponent(color1.trim())}::${encodeURIComponent(color2.trim())}`;
-  }
-
   if (product.stock !== null && product.stock !== undefined &&
       getCartQuantityForProduct(id) >= Number(product.stock)) {
     showToast("אין מספיק מלאי מהמוצר הזה.");
     return;
   }
 
-  cart[cartKey] = (cart[cartKey] || 0) + 1;
+  cart[id] = (cart[id] || 0) + 1;
   renderCart();
   showToast();
 }
