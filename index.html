@@ -1007,8 +1007,8 @@ footer {
   {id:"large-glasses",name:"משקפיים גדולות",price:150,type:"glassesLarge",category:"regular",stock:null},
   {id:"ninja-star",name:"כוכב נינג'ה",price:100,type:"ninjaStar",category:"regular",stock:null},
   {id:"tape-ball-large",name:"כדור סלוטייפ גדול",price:3000,type:"tapeBall",category:"special",stock:1},
-  {id:"surprise-bag-regular",name:"שקית הפתעה גדולה",price:150,type:"surpriseBag",category:"regular",stock:null},
-  {id:"surprise-bag-special",name:"שקית הפתעה קטנה",price:300,type:"surpriseBag",category:"special",stock:null},
+  {id:"surprise-bag-regular",name:"שקית הפתעה גדולה עם 3 אוריגמים בהפתעה",price:500,type:"surpriseBag",category:"regular",stock:null},
+  {id:"surprise-bag-special",name:"שקית הפתעה קטנה עם 2 אוריגמים בהפתעה",price:400,type:"surpriseBag",category:"regular",stock:null},
 ]/*PRODUCTS_DATA_END*/;
 
 function loadProducts() {
@@ -1288,7 +1288,7 @@ function renderProductCard(p, index) {
       <div class="product-art">${illustrations[p.type] || illustrations.paper}</div>
       <div class="product-info">
         <h3>${escapeHTML(p.name)}</h3>
-        <p>${p.id.startsWith("surprise-bag-") ? "בוחרים שני צבעים בכל הוספה לסל." : "יצירת אוריגמי בעבודת יד."}</p>
+        <p>${p.id.startsWith("surprise-bag-") ? "אוריגמיים אקראיים בהפתעה" : "יצירת אוריגמי בעבודת יד."}</p>
         <div class="stock-note ${stockClass}">${stockText}</div>
         <div class="product-bottom">
           <span class="price">${formatPrice(Number(p.price) || 0)}</span>
