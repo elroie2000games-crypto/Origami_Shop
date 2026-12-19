@@ -1288,7 +1288,7 @@ function renderProductCard(p, index) {
       <div class="product-art">${illustrations[p.type] || illustrations.paper}</div>
       <div class="product-info">
         <h3>${escapeHTML(p.name)}</h3>
-        <p>${p.id.startsWith("surprise-bag-") ? "אוריגמיים אקראיים בהפתעה" : "יצירת אוריגמי בעבודת יד."}</p>
+        <p>${p.id.startsWith("surprise-bag-") ? "אוריגמים אקראיים בהפתעה" : "יצירת אוריגמי בעבודת יד."}</p>
         <div class="stock-note ${stockClass}">${stockText}</div>
         <div class="product-bottom">
           <span class="price">${formatPrice(Number(p.price) || 0)}</span>
