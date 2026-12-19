@@ -1332,6 +1332,19 @@ function addToCart(id) {
   showToast();
 }
 
+function getCartProduct(cartKey) {
+  const productId = cartKey.split("::")[0];
+  const product = products.find(p => p.id === productId);
+
+  if (!product) return null;
+
+  return {
+    ...product,
+    baseId: product.id,
+    displayName: product.name
+  };
+}
+
 function changeQuantity(cartKey, amount) {
   const product = getCartProduct(cartKey);
   if (!product) return;
