@@ -999,7 +999,7 @@ footer {
   {id:"large-kawakawa",name:"קוואקווא גדולה",price:50,type:"frog",category:"regular",stock:null},
   {id:"small-kawakawa",name:"קוואקווא קטנה",price:30,type:"frog2",category:"regular",stock:null},
   {id:"talking-large",name:"קוואקווא מדברת גדולה",price:50,type:"talkingFrog",category:"regular",stock:null},
-  {id:"talking-small",name:"קוואקווא מדברת קטנה",price:50,type:"talkingFrogSmall",category:"regular",stock:null},
+  {id:"talking-small",name:"קוואקווא מדברת קטנה",price:30,type:"talkingFrogSmall",category:"regular",stock:null},
   {id:"small-boat",name:"סירה קטנה",price:20,type:"boat",category:"regular",stock:null},
   {id:"large-boat",name:"סירה גדולה",price:50,type:"boat2",category:"regular",stock:null},
   {id:"balloon",name:"בלון אוריגמי מתנפח",price:50,type:"balloon",category:"regular",stock:null},
@@ -1007,6 +1007,8 @@ footer {
   {id:"large-glasses",name:"משקפיים גדולות",price:150,type:"glassesLarge",category:"regular",stock:null},
   {id:"ninja-star",name:"כוכב נינג'ה",price:100,type:"ninjaStar",category:"regular",stock:null},
   {id:"tape-ball-large",name:"כדור סלוטייפ גדול",price:3000,type:"tapeBall",category:"special",stock:1},
+  {id:"surprise-bag-regular",name:"שקית הפתעה - התאמה אישית של שתי צבעים",price:200,type:"surpriseBag",category:"regular",stock:null},
+  {id:"surprise-bag-special",name:"שקית הפתעה - התאמה אישית של שתי צבעים",price:200,type:"surpriseBag",category:"special",stock:null},
 ]/*PRODUCTS_DATA_END*/;
 
 function loadProducts() {
@@ -1016,9 +1018,16 @@ function loadProducts() {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed)) {
         // עדכון איור כוכב הנינג'ה גם למוצרים שכבר נשמרו בדפדפן
-        return parsed.map(product =>
+        const normalized = parsed.map(product =>
           product.id === "ninja-star" ? {...product, type:"ninjaStar"} : product
         );
+        // מוצרים חדשים שנוספו לגרסה זו יופיעו גם אם נשמר קטלוג ישן בדפדפן.
+        for (const defaultProduct of DEFAULT_PRODUCTS) {
+          if (!normalized.some(product => product.id === defaultProduct.id)) {
+            normalized.push({...defaultProduct});
+          }
+        }
+        return normalized;
       }
     }
   } catch (error) {
@@ -1186,6 +1195,42 @@ const illustrations = {
     <polygon points="151,75 90,75 90,135" fill="#829eaa"/>
   </svg>`,
 
+  surpriseBag: `
+  <svg viewBox="0 0 180 150">
+    <!-- ידיות -->
+    <path d="M68 45 V34 C68 12 112 12 112 34 V45"
+      fill="none" stroke="#9b8050" stroke-width="7" stroke-linecap="round"/>
+    <path d="M68 45 V34 C68 18 112 18 112 34 V45"
+      fill="none" stroke="#f6e7a9" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- גוף שקית צר למעלה ורחב למטה -->
+    <path d="M55 43 L125 43 L139 132 Q90 141 41 132 Z"
+      fill="#f0c5d5" stroke="#9b657d" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- צד שמאל -->
+    <path d="M55 43 L90 59 L90 137 L41 132 Z" fill="#f7dce6"/>
+
+    <!-- צד ימין -->
+    <path d="M90 59 L125 43 L139 132 L90 137 Z" fill="#d9a8c0"/>
+
+    <!-- קיפול עליון -->
+    <path d="M55 43 Q90 59 125 43 L119 27 Q90 40 61 27 Z"
+      fill="#f6e7a9" stroke="#9b8050" stroke-width="2"/>
+
+    <!-- עיטורים -->
+    <path d="M90 59 L90 137"
+      stroke="#fff7f0" stroke-width="2" opacity=".9"/>
+    <path d="M64 85 L76 97 L64 109 M116 85 L104 97 L116 109"
+      fill="none" stroke="#fff7f0" stroke-width="3"
+      stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 75 C84 67 72 75 90 90 C108 75 96 67 90 75 Z"
+      fill="#fff3bd" stroke="#b58c58" stroke-width="1.5"/>
+
+    <!-- קישוטים -->
+    <circle cx="38" cy="28" r="4" fill="#e8a84e"/>
+    <circle cx="143" cy="23" r="5" fill="#8bb7a2"/>
+  </svg>`,
+
   tapeBall: `
   <svg viewBox="0 0 180 150">
     <circle cx="90" cy="75" r="54" fill="#c8cdd0" stroke="#75818a" stroke-width="3"/>
@@ -1243,7 +1288,7 @@ function renderProductCard(p, index) {
       <div class="product-art">${illustrations[p.type] || illustrations.paper}</div>
       <div class="product-info">
         <h3>${escapeHTML(p.name)}</h3>
-        <p>יצירת אוריגמי בעבודת יד.</p>
+        <p>${p.id.startsWith("surprise-bag-") ? "בוחרים שני צבעים בכל הוספה לסל." : "יצירת אוריגמי בעבודת יד."}</p>
         <div class="stock-note ${stockClass}">${stockText}</div>
         <div class="product-bottom">
           <span class="price">${formatPrice(Number(p.price) || 0)}</span>
@@ -1266,28 +1311,78 @@ function renderProducts() {
     specialProducts.map(renderProductCard).join("");
 }
 
+function getCartProduct(cartKey) {
+  const parts = String(cartKey).split("::");
+  const baseId = parts[0];
+  const product = products.find(p => p.id === baseId);
+  if (!product) return null;
+
+  if (parts.length >= 3) {
+    const color1 = decodeURIComponent(parts[1]);
+    const color2 = decodeURIComponent(parts[2]);
+    return {
+      ...product,
+      baseId,
+      displayName: `${product.name} (צבע ראשון: ${color1}, צבע שני: ${color2})`
+    };
+  }
+
+  return {...product, baseId, displayName:product.name};
+}
+
+function getCartQuantityForProduct(productId) {
+  return Object.entries(cart).reduce((sum, [key, quantity]) => {
+    return sum + (key.split("::")[0] === productId ? quantity : 0);
+  }, 0);
+}
+
 function addToCart(id) {
   const product = products.find(p => p.id === id);
   if (!product) return;
-  if (product.stock !== null && product.stock !== undefined && (cart[id] || 0) >= Number(product.stock)) {
+
+  let cartKey = id;
+
+  // בכל הוספה של שקית הפתעה מבקשים מחדש שני צבעים.
+  if (id.startsWith("surprise-bag-")) {
+    const color1 = prompt("בחרו את הצבע הראשון לשקית ההפתעה:");
+    if (color1 === null || !color1.trim()) {
+      showToast("צריך לבחור צבע ראשון.");
+      return;
+    }
+
+    const color2 = prompt("בחרו את הצבע השני לשקית ההפתעה:");
+    if (color2 === null || !color2.trim()) {
+      showToast("צריך לבחור צבע שני.");
+      return;
+    }
+
+    cartKey = `${id}::${encodeURIComponent(color1.trim())}::${encodeURIComponent(color2.trim())}`;
+  }
+
+  if (product.stock !== null && product.stock !== undefined &&
+      getCartQuantityForProduct(id) >= Number(product.stock)) {
     showToast("אין מספיק מלאי מהמוצר הזה.");
     return;
   }
-  cart[id] = (cart[id] || 0) + 1;
+
+  cart[cartKey] = (cart[cartKey] || 0) + 1;
   renderCart();
   showToast();
 }
 
-function changeQuantity(id, amount) {
-  const product = products.find(p => p.id === id);
+function changeQuantity(cartKey, amount) {
+  const product = getCartProduct(cartKey);
   if (!product) return;
-  const nextQuantity = (cart[id] || 0) + amount;
-  if (product.stock !== null && product.stock !== undefined && nextQuantity > Number(product.stock)) {
+
+  const nextQuantity = (cart[cartKey] || 0) + amount;
+  if (product.stock !== null && product.stock !== undefined &&
+      getCartQuantityForProduct(product.baseId) + amount > Number(product.stock)) {
     showToast("אין מספיק מלאי מהמוצר הזה.");
     return;
   }
-  cart[id] = nextQuantity;
-  if (cart[id] <= 0) delete cart[id];
+
+  cart[cartKey] = nextQuantity;
+  if (cart[cartKey] <= 0) delete cart[cartKey];
   renderCart();
 }
 
@@ -1303,7 +1398,7 @@ function renderCart() {
   document.getElementById("cart-count").textContent = count;
 
   const total = items.reduce((sum, [id, quantity]) => {
-    const product = products.find(p => p.id === id);
+    const product = getCartProduct(id);
     return sum + product.price * quantity;
   }, 0);
 
@@ -1319,12 +1414,12 @@ function renderCart() {
   }
 
   container.innerHTML = items.map(([id, quantity]) => {
-    const p = products.find(item => item.id === id);
+    const p = getCartProduct(id);
 
     return `
       <div class="cart-item">
         <div>
-          <strong>${p.name}</strong>
+          <strong>${escapeHTML(p.displayName)}</strong>
           <small>${formatPrice(p.price * quantity)}</small>
         </div>
         <div class="cart-controls">
@@ -1352,12 +1447,12 @@ function getCartSummary() {
   const items = Object.entries(cart);
 
   const lines = items.map(([id, quantity]) => {
-    const product = products.find(p => p.id === id);
-    return `${product.name} × ${quantity} — ${formatPrice(product.price * quantity)}`;
+    const product = getCartProduct(id);
+    return `${product.displayName} × ${quantity} — ${formatPrice(product.price * quantity)}`;
   });
 
   const total = items.reduce((sum, [id, quantity]) => {
-    const product = products.find(p => p.id === id);
+    const product = getCartProduct(id);
     return sum + product.price * quantity;
   }, 0);
 
