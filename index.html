@@ -256,14 +256,17 @@ section.content {
   font-size: 13px;
   font-weight: 700;
 }
+
 .stock-note.in-stock {
   background: #e7f2e9;
   color: #28633a;
 }
+
 .stock-note.out-of-stock {
   background: #f8e8e5;
   color: #a43c32;
 }
+
 .add-button:disabled {
   background: #aeb7bd;
   color: #fff;
@@ -279,8 +282,25 @@ section.content {
 }
 
 .price {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  direction: rtl;
   font-weight: 800;
   font-size: 18px;
+}
+
+.old-price {
+  color: #999;
+  text-decoration: line-through;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.new-price {
+  color: #000000;
+  font-weight: 800;
 }
 
 .add-button {
@@ -420,6 +440,7 @@ footer {
 .cart-item strong { display: block; }
 
 .cart-item small { color: var(--muted); }
+
 .cart-controls {
   display: flex;
   align-items: center;
@@ -650,8 +671,8 @@ footer {
   .checkout-actions { grid-template-columns: 1fr; }
 }
 
-
 /* ממשק מנהלים */
+
 .admin-access-button {
   position: fixed;
   right: 18px;
@@ -667,7 +688,9 @@ footer {
   cursor: pointer;
   font-weight: 700;
 }
+
 .admin-access-button.visible { display: block; }
+
 .admin-overlay {
   position: fixed;
   inset: 0;
@@ -678,7 +701,9 @@ footer {
   padding: 16px;
   background: rgba(10,20,30,.68);
 }
+
 .admin-overlay.open { display: flex; }
+
 .admin-panel {
   width: min(900px, 100%);
   max-height: 92vh;
@@ -688,6 +713,7 @@ footer {
   border-radius: 14px;
   box-shadow: 0 25px 70px rgba(0,0,0,.3);
 }
+
 .admin-top {
   display: flex;
   justify-content: space-between;
@@ -695,7 +721,9 @@ footer {
   gap: 12px;
   margin-bottom: 20px;
 }
+
 .admin-top h2 { margin: 0; }
+
 .admin-close {
   border: 0;
   border-radius: 50%;
@@ -704,6 +732,7 @@ footer {
   cursor: pointer;
   font-size: 20px;
 }
+
 .admin-note {
   color: #687887;
   font-size: 13px;
@@ -712,11 +741,13 @@ footer {
   padding: 12px 14px;
   border-radius: 8px;
 }
+
 .admin-products-list {
   display: grid;
   gap: 10px;
   margin: 18px 0 28px;
 }
+
 .admin-product-row {
   display: grid;
   grid-template-columns: minmax(130px, 1.4fr) repeat(3, minmax(90px, .8fr)) minmax(130px, 1fr) auto;
@@ -726,12 +757,14 @@ footer {
   border: 1px solid #e7e9eb;
   border-radius: 8px;
 }
+
 .admin-field label {
   display: block;
   font-size: 12px;
   font-weight: 700;
   margin-bottom: 5px;
 }
+
 .admin-field input, .admin-field select {
   width: 100%;
   min-width: 0;
@@ -740,6 +773,7 @@ footer {
   border-radius: 5px;
   font: inherit;
 }
+
 .admin-action {
   border: 0;
   border-radius: 5px;
@@ -750,8 +784,10 @@ footer {
   background: #172d43;
   color: white;
 }
+
 .admin-action.secondary { background: #e9edf0; color: #172d43; }
 .admin-action.danger { background: #f7e9e7; color: #9d382e; }
+
 .admin-add-form {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
@@ -761,14 +797,23 @@ footer {
   border-radius: 9px;
   background: #f5f2eb;
 }
+
 .admin-section-title { margin: 24px 0 10px; }
+
 .admin-footer-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 20px;
 }
-.admin-status { min-height: 22px; margin-top: 10px; color: #32684a; font-size: 14px; }
+
+.admin-status {
+  min-height: 22px;
+  margin-top: 10px;
+  color: #32684a;
+  font-size: 14px;
+}
+
 @media (max-width: 720px) {
   .admin-product-row { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .admin-product-row .admin-delete { grid-column: 1 / -1; }
@@ -776,7 +821,6 @@ footer {
   .admin-add-form button { grid-column: 1 / -1; }
   .admin-panel { padding: 18px; }
 }
-
 </style>
 </head>
 
@@ -812,18 +856,12 @@ footer {
 
   <div class="hero-art">
     <svg viewBox="0 0 440 350" xmlns="http://www.w3.org/2000/svg">
-      <polygon points="55,190 215,35 390,170 235,310"
-        fill="#d6c6a7"/>
-      <polygon points="55,190 215,35 235,190"
-        fill="#f5ead4"/>
-      <polygon points="215,35 390,170 235,190"
-        fill="#b8c7ce"/>
-      <polygon points="55,190 235,190 235,310"
-        fill="#d0ae79"/>
-      <polygon points="235,190 390,170 235,310"
-        fill="#8fa6b1"/>
-      <polygon points="215,35 235,190 55,190"
-        fill="#fff7e9" opacity=".45"/>
+      <polygon points="55,190 215,35 390,170 235,310" fill="#d6c6a7"/>
+      <polygon points="55,190 215,35 235,190" fill="#f5ead4"/>
+      <polygon points="215,35 390,170 235,190" fill="#b8c7ce"/>
+      <polygon points="55,190 235,190 235,310" fill="#d0ae79"/>
+      <polygon points="235,190 390,170 235,310" fill="#8fa6b1"/>
+      <polygon points="215,35 235,190 55,190" fill="#fff7e9" opacity=".45"/>
       <path d="M55 190 L215 35 L390 170 L235 310 Z"
         fill="none" stroke="#fff" stroke-width="2"/>
     </svg>
@@ -990,10 +1028,8 @@ footer {
   </section>
 </div>
 
-<!-- חלק 2 ממשיך מכאן -->
-
 <script>
-  const DEFAULT_PRODUCTS = /*PRODUCTS_DATA_START*/[
+const DEFAULT_PRODUCTS = /*PRODUCTS_DATA_START*/[
   {id:"small-plane",name:"מטוס קטן",price:20,type:"plane",category:"regular",stock:null},
   {id:"large-plane",name:"מטוס גדול",price:50,type:"plane2",category:"regular",stock:null},
   {id:"large-kawakawa",name:"קוואקווא גדולה",price:50,type:"frog",category:"regular",stock:null},
@@ -1007,8 +1043,7 @@ footer {
   {id:"large-glasses",name:"משקפיים גדולות",price:150,type:"glassesLarge",category:"regular",stock:null},
   {id:"ninja-star",name:"כוכב נינג'ה",price:100,type:"ninjaStar",category:"regular",stock:null},
   {id:"tape-ball-large",name:"כדור סלוטייפ גדול",price:3000,type:"tapeBall",category:"special",stock:1},
-  {id:"surprise-bag-re",name:"שקית הפתעה גדולה עם 3 אוריגמים בהפתעה",price:500,type:"surpriseBag",category:"special",stock:null},
-  {id:"surprise-bag-special",name:"שקית הפתעה קטנה עם 2 אוריגמים בהפתעה",price:400,type:"surpriseBag",category:"special",stock:null},
+  {id:"surprise-bag",name:"שקית הפתעה",description:"שקית הפתעה עם כמה אוריגמים ארקאיים. בואו נראה מי יזכה לקבל את האוריגמי האגדי ההכי נדיר(כוכב נינג'ה 5%).",price:400,type:"surpriseBag",category:"special",stock:3}
 ]/*PRODUCTS_DATA_END*/;
 
 function loadProducts() {
@@ -1017,31 +1052,53 @@ function loadProducts() {
     if (saved) {
       const parsed = JSON.parse(saved);
       if (Array.isArray(parsed)) {
-        // עדכון איור כוכב הנינג'ה גם למוצרים שכבר נשמרו בדפדפן
-        const normalized = parsed.map(product =>
+        let normalized = parsed.map(product =>
           product.id === "ninja-star" ? {...product, type:"ninjaStar"} : product
         );
-        // מוצרים חדשים שנוספו לגרסה זו יופיעו גם אם נשמר קטלוג ישן בדפדפן.
+
+        const oldBags = normalized.filter(product =>
+          String(product.id || "").startsWith("surprise-bag") || product.type === "surpriseBag"
+        );
+
+        normalized = normalized.filter(product =>
+          !(String(product.id || "").startsWith("surprise-bag") || product.type === "surpriseBag")
+        );
+
+        const savedBag = oldBags[0] || {};
+        const defaultBag = DEFAULT_PRODUCTS.find(product => product.id === "surprise-bag");
+
+        normalized.push({
+          ...defaultBag,
+          ...savedBag,
+          id:"surprise-bag",
+          name:"שקית הפתעה",
+          description:"שקית הפתעה עם כמה פרסים.",
+          price:400,
+          type:"surpriseBag",
+          category:"special",
+          stock:3
+        });
+
         for (const defaultProduct of DEFAULT_PRODUCTS) {
           if (!normalized.some(product => product.id === defaultProduct.id)) {
             normalized.push({...defaultProduct});
           }
         }
+
         return normalized;
       }
     }
   } catch (error) {
     console.warn("לא ניתן לטעון מוצרים שמורים:", error);
   }
+
   return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
 }
 
 let products = loadProducts();
-
 const cart = {};
 
 const illustrations = {
-
   plane: `
   <svg viewBox="0 0 180 150">
     <polygon points="12,78 160,42 105,91 66,104" fill="#c4d6df"/>
@@ -1133,21 +1190,14 @@ const illustrations = {
 
   balloon: `
   <svg viewBox="0 0 180 150">
-    <!-- בלון נייר מקופל, בצורת גוף מתנפח -->
     <polygon points="90,12 139,38 151,76 132,112 90,132 48,112 29,76 41,38"
       fill="#d8c39a" stroke="#947d55" stroke-width="2"/>
-    <polygon points="90,12 139,38 90,62 41,38"
-      fill="#fff1d9"/>
-    <polygon points="41,38 90,62 90,132 48,112 29,76"
-      fill="#b9cbd0"/>
-    <polygon points="139,38 90,62 90,132 132,112 151,76"
-      fill="#7898a8"/>
-    <polygon points="90,12 90,62 139,38"
-      fill="#e8d9b9"/>
-    <polygon points="90,62 139,38 151,76 90,95"
-      fill="#8daab9"/>
-    <polygon points="90,62 41,38 29,76 90,95"
-      fill="#d8e1df"/>
+    <polygon points="90,12 139,38 90,62 41,38" fill="#fff1d9"/>
+    <polygon points="41,38 90,62 90,132 48,112 29,76" fill="#b9cbd0"/>
+    <polygon points="139,38 90,62 90,132 132,112 151,76" fill="#7898a8"/>
+    <polygon points="90,12 90,62 139,38" fill="#e8d9b9"/>
+    <polygon points="90,62 139,38 151,76 90,95" fill="#8daab9"/>
+    <polygon points="90,62 41,38 29,76 90,95" fill="#d8e1df"/>
     <path d="M90 132 L83 142 L97 142 Z" fill="#c7a66a"/>
     <path d="M90 142 Q80 147 90 150" fill="none" stroke="#947d55" stroke-width="1.5"/>
     <path d="M41 38 L90 62 L139 38 M29 76 L90 95 L151 76"
@@ -1156,7 +1206,6 @@ const illustrations = {
 
   glassesSmall: `
   <svg viewBox="0 0 180 150">
-    <!-- מסגרת משקפיים שטוחה עם קיפולי נייר -->
     <path d="M18 54 L44 49 L51 57 L47 91 Q45 105 31 104 Q17 103 16 89 Z"
       fill="#d7c49e" stroke="#8b754f" stroke-width="4" stroke-linejoin="round"/>
     <path d="M162 54 L136 49 L129 57 L133 91 Q135 105 149 104 Q163 103 164 89 Z"
@@ -1171,7 +1220,6 @@ const illustrations = {
 
   ninjaStar: `
   <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg">
-    <!-- כוכב אוריגמי בעל ארבעה שפיצים, עם קיפולי נייר -->
     <path d="M90 10 L112 58 L165 75 L112 92 L90 140 L68 92 L15 75 L68 58 Z"
       fill="#d6c29d" stroke="#927e5b" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M90 10 L90 75 L68 58 Z" fill="#fff2dc"/>
@@ -1197,38 +1245,22 @@ const illustrations = {
 
   surpriseBag: `
   <svg viewBox="0 0 180 150">
-    <!-- ידיות -->
-    <path d="M68 45 V34 C68 12 112 12 112 34 V45"
-      fill="none" stroke="#9b8050" stroke-width="7" stroke-linecap="round"/>
-    <path d="M68 45 V34 C68 18 112 18 112 34 V45"
-      fill="none" stroke="#f6e7a9" stroke-width="3" stroke-linecap="round"/>
-
-    <!-- גוף שקית צר למעלה ורחב למטה -->
-    <path d="M55 43 L125 43 L139 132 Q90 141 41 132 Z"
+    <path d="M48 48 L132 48 L143 132 Q90 143 37 132 Z"
       fill="#f0c5d5" stroke="#9b657d" stroke-width="3" stroke-linejoin="round"/>
-
-    <!-- צד שמאל -->
-    <path d="M55 43 L90 59 L90 137 L41 132 Z" fill="#f7dce6"/>
-
-    <!-- צד ימין -->
-    <path d="M90 59 L125 43 L139 132 L90 137 Z" fill="#d9a8c0"/>
-
-    <!-- קיפול עליון -->
-    <path d="M55 43 Q90 59 125 43 L119 27 Q90 40 61 27 Z"
+    <path d="M48 48 L90 65 L90 138 L37 132 Z" fill="#f7dce6"/>
+    <path d="M90 65 L132 48 L143 132 L90 138 Z" fill="#d9a8c0"/>
+    <path d="M48 48 Q90 68 132 48 L124 28 Q90 45 56 28 Z"
       fill="#f6e7a9" stroke="#9b8050" stroke-width="2"/>
-
-    <!-- עיטורים -->
-    <path d="M90 59 L90 137"
-      stroke="#fff7f0" stroke-width="2" opacity=".9"/>
+    <path d="M56 28 Q90 8 124 28" fill="none" stroke="#9b8050" stroke-width="3" stroke-linecap="round"/>
+    <path d="M90 65 L90 138" stroke="#fff7f0" stroke-width="2" opacity=".9"/>
     <path d="M64 85 L76 97 L64 109 M116 85 L104 97 L116 109"
-      fill="none" stroke="#fff7f0" stroke-width="3"
-      stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M90 75 C84 67 72 75 90 90 C108 75 96 67 90 75 Z"
+      fill="none" stroke="#fff7f0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M90 76 C84 68 72 76 90 91 C108 76 96 68 90 76 Z"
       fill="#fff3bd" stroke="#b58c58" stroke-width="1.5"/>
-
-    <!-- קישוטים -->
     <circle cx="38" cy="28" r="4" fill="#e8a84e"/>
     <circle cx="143" cy="23" r="5" fill="#8bb7a2"/>
+    <path d="M25 55 L30 61 L36 55 M145 68 L151 74 L157 68"
+      fill="none" stroke="#d5a64e" stroke-width="3" stroke-linecap="round"/>
   </svg>`,
 
   tapeBall: `
@@ -1275,12 +1307,12 @@ function renderProductCard(p, index) {
   const stock = hasLimitedStock ? Number(p.stock) : null;
   const soldOut = hasLimitedStock && stock <= 0;
 
-  // מלאי מוגבל מוצג כמספר יחידות; מלאי לא מוגבל מוצג כזמין במלאי.
   const stockText = soldOut
     ? "אזל מהמלאי"
     : hasLimitedStock
       ? `מלאי - ${stock}`
       : "זמין במלאי";
+
   const stockClass = soldOut ? "out-of-stock" : "in-stock";
 
   return `
@@ -1288,10 +1320,15 @@ function renderProductCard(p, index) {
       <div class="product-art">${illustrations[p.type] || illustrations.paper}</div>
       <div class="product-info">
         <h3>${escapeHTML(p.name)}</h3>
-        <p>${p.id.startsWith("surprise-bag-") ? "אוריגמים אקראיים בהפתעה" : "יצירת אוריגמי בעבודת יד."}</p>
+        <p>${escapeHTML(p.description || (p.type === "surpriseBag" ? "שקית הפתעה עם כמה פרסים." : "יצירת אוריגמי בעבודת יד."))}</p>
         <div class="stock-note ${stockClass}">${stockText}</div>
         <div class="product-bottom">
-          <span class="price">${formatPrice(Number(p.price) || 0)}</span>
+          <span class="price">
+            ${p.type === "surpriseBag"
+              ? `<span class="old-price">5 ₪</span>
+                 <span class="new-price">4 ₪</span>`
+              : formatPrice(Number(p.price) || 0)}
+          </span>
           <button class="add-button" onclick="addToCart('${escapeHTML(p.id)}')" ${soldOut ? "disabled" : ""}>
             ${soldOut ? "אזל מהמלאי" : "הוספה להזמנה"}
           </button>
@@ -1307,8 +1344,28 @@ function renderProducts() {
 
   document.getElementById("products-list").innerHTML =
     regularProducts.map(renderProductCard).join("");
+
   document.getElementById("special-products-list").innerHTML =
     specialProducts.map(renderProductCard).join("");
+}
+
+function getCartProduct(cartKey) {
+  const parts = String(cartKey).split("::");
+  const baseId = parts[0];
+  const product = products.find(p => p.id === baseId);
+  if (!product) return null;
+
+  if (parts.length >= 3) {
+    const color1 = decodeURIComponent(parts[1]);
+    const color2 = decodeURIComponent(parts[2]);
+    return {
+      ...product,
+      baseId,
+      displayName: `${product.name} (צבע ראשון: ${color1}, צבע שני: ${color2})`
+    };
+  }
+
+  return {...product, baseId, displayName:product.name};
 }
 
 function getCartQuantityForProduct(productId) {
@@ -1332,24 +1389,12 @@ function addToCart(id) {
   showToast();
 }
 
-function getCartProduct(cartKey) {
-  const productId = cartKey.split("::")[0];
-  const product = products.find(p => p.id === productId);
-
-  if (!product) return null;
-
-  return {
-    ...product,
-    baseId: product.id,
-    displayName: product.name
-  };
-}
-
 function changeQuantity(cartKey, amount) {
   const product = getCartProduct(cartKey);
   if (!product) return;
 
   const nextQuantity = (cart[cartKey] || 0) + amount;
+
   if (product.stock !== null && product.stock !== undefined &&
       getCartQuantityForProduct(product.baseId) + amount > Number(product.stock)) {
     showToast("אין מספיק מלאי מהמוצר הזה.");
@@ -1372,7 +1417,9 @@ function renderCart() {
 
   document.getElementById("cart-count").textContent = count;
 
-  const total = items.reduce((sum, [id, quantity]) => {
+  const validItems = items.filter(([id]) => getCartProduct(id));
+
+  const total = validItems.reduce((sum, [id, quantity]) => {
     const product = getCartProduct(id);
     return sum + product.price * quantity;
   }, 0);
@@ -1382,13 +1429,13 @@ function renderCart() {
 
   const container = document.getElementById("cart-items");
 
-  if (items.length === 0) {
+  if (validItems.length === 0) {
     container.innerHTML =
       '<div class="empty">סל הקניות שלך ריק כרגע.</div>';
     return;
   }
 
-  container.innerHTML = items.map(([id, quantity]) => {
+  container.innerHTML = validItems.map(([id, quantity]) => {
     const p = getCartProduct(id);
 
     return `
@@ -1419,7 +1466,7 @@ function closeCart() {
 }
 
 function getCartSummary() {
-  const items = Object.entries(cart);
+  const items = Object.entries(cart).filter(([id]) => getCartProduct(id));
 
   const lines = items.map(([id, quantity]) => {
     const product = getCartProduct(id);
@@ -1522,6 +1569,7 @@ function showToast(message = "המוצר נוסף להזמנה") {
 }
 
 /* הגדרות מנהלים מקומיות למכשיר/לדפדפן הזה */
+
 const ADMIN_ACCESS_CODE = "ORIGAMI-LOCAL-ADMIN-2026";
 const ADMIN_UNLOCK_KEY = "origamiAdminUnlocked_v1";
 
@@ -1541,8 +1589,10 @@ function requestAdminAccess() {
     updateAdminButton();
     return;
   }
+
   const entered = prompt("הזן קוד מנהלים כדי להפעיל את הכפתור במכשיר הזה:");
   if (entered === null) return;
+
   if (entered === ADMIN_ACCESS_CODE) {
     localStorage.setItem(ADMIN_UNLOCK_KEY, "yes");
     updateAdminButton();
@@ -1561,6 +1611,7 @@ document.addEventListener("keydown", event => {
 
 function openAdminPanel() {
   if (localStorage.getItem(ADMIN_UNLOCK_KEY) !== "yes") return;
+
   renderAdminProducts();
   document.getElementById("admin-status").textContent = "";
   document.getElementById("admin-overlay").classList.add("open");
@@ -1576,6 +1627,7 @@ function closeAdminFromBackdrop(event) {
 
 function renderAdminProducts() {
   const container = document.getElementById("admin-products-list");
+
   container.innerHTML = products.map((p, index) => `
     <div class="admin-product-row" data-index="${index}">
       <div class="admin-field">
@@ -1606,28 +1658,36 @@ function renderAdminProducts() {
 function saveAdminProduct(index) {
   const row = document.querySelector(`.admin-product-row[data-index="${index}"]`);
   if (!row || !products[index]) return;
+
   const name = row.querySelector('[data-field="name"]').value.trim();
   const priceValue = Number(row.querySelector('[data-field="price"]').value);
   const stockInput = row.querySelector('[data-field="stock"]').value.trim();
   const category = row.querySelector('[data-field="category"]').value;
+
   if (!name || !Number.isFinite(priceValue) || priceValue <= 0) {
     document.getElementById("admin-status").textContent = "יש להזין שם ומחיר תקינים.";
     return;
   }
+
   let stock = null;
+
   if (stockInput !== "") {
     stock = Number(stockInput);
+
     if (!Number.isInteger(stock) || stock < 0) {
       document.getElementById("admin-status").textContent = "המלאי חייב להיות מספר שלם שאינו שלילי.";
       return;
     }
   }
+
   products[index].name = name;
   products[index].price = Math.round(priceValue * 100);
   products[index].stock = stock;
   products[index].category = category;
+
   saveProducts();
   renderAdminProducts();
+
   document.getElementById("admin-status").textContent = "פרטי המוצר נשמרו.";
 }
 
@@ -1636,53 +1696,89 @@ function addAdminProduct() {
   const priceValue = Number(document.getElementById("new-product-price").value);
   const stockInput = document.getElementById("new-product-stock").value.trim();
   const category = document.getElementById("new-product-category").value;
+
   if (!name || !Number.isFinite(priceValue) || priceValue <= 0) {
     document.getElementById("admin-status").textContent = "יש להזין שם מוצר ומחיר תקין.";
     return;
   }
+
   let stock = null;
+
   if (stockInput !== "") {
     stock = Number(stockInput);
+
     if (!Number.isInteger(stock) || stock < 0) {
       document.getElementById("admin-status").textContent = "המלאי חייב להיות מספר שלם שאינו שלילי.";
       return;
     }
   }
+
   const id = "custom-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,7);
-  products.push({id, name, price:Math.round(priceValue * 100), type:"paper", category, stock});
+
+  products.push({
+    id,
+    name,
+    price:Math.round(priceValue * 100),
+    type:"paper",
+    category,
+    stock
+  });
+
   saveProducts();
   renderAdminProducts();
+
   document.getElementById("new-product-name").value = "";
   document.getElementById("new-product-price").value = "";
   document.getElementById("new-product-stock").value = "";
+
   document.getElementById("admin-status").textContent = "המוצר נוסף ונשמר במכשיר הזה.";
 }
 
 function deleteAdminProduct(index) {
   const product = products[index];
   if (!product) return;
+
   if (!confirm(`למחוק את המוצר „${product.name}”?`)) return;
+
   delete cart[product.id];
   products.splice(index, 1);
+
   saveProducts();
   renderAdminProducts();
+
   document.getElementById("admin-status").textContent = "המוצר נמחק.";
 }
 
 function downloadUpdatedSite() {
   const html = document.documentElement.outerHTML;
-  const replacement = `const DEFAULT_PRODUCTS = /*PRODUCTS_DATA_START*/${JSON.stringify(products)}/*PRODUCTS_DATA_END*/;`;
-  const updatedHTML = html.replace(/const DEFAULT_PRODUCTS = \/\*PRODUCTS_DATA_START\*\/[\s\S]*?\/\*PRODUCTS_DATA_END\*\//, replacement);
-  const blob = new Blob(["<!DOCTYPE html>\n" + updatedHTML], {type:"text/html;charset=utf-8"});
+
+  const replacement =
+    `const DEFAULT_PRODUCTS = /*PRODUCTS_DATA_START*/${JSON.stringify(products)}/*PRODUCTS_DATA_END*/;`;
+
+  const updatedHTML = html.replace(
+    /const DEFAULT_PRODUCTS = \/\*PRODUCTS_DATA_START\*\/[\s\S]*?\/\*PRODUCTS_DATA_END\*\//,
+    replacement
+  );
+
+  const blob = new Blob(
+    ["<!DOCTYPE html>\n" + updatedHTML],
+    {type:"text/html;charset=utf-8"}
+  );
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
+
   link.href = url;
   link.download = "origami-shop-updated.html";
+
   document.body.appendChild(link);
   link.click();
   link.remove();
+
   URL.revokeObjectURL(url);
-  document.getElementById("admin-status").textContent = "קובץ האתר המעודכן הורד. יש להעלות אותו לאתר כדי לפרסם את השינויים.";
+
+  document.getElementById("admin-status").textContent =
+    "קובץ האתר המעודכן הורד. יש להעלות אותו לאתר כדי לפרסם את השינויים.";
 }
 
 function lockAdmin() {
